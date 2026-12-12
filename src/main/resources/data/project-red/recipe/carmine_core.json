@@ -1,0 +1,17 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "redstone",
+	"key": {
+		"I": "minecraft:iron_block",
+		"R": "project-red:redstone_chunk",
+		"L": "minecraft:lodestone"
+	},
+	"pattern": [
+		"IRI",
+		"RLR",
+		"IRI"
+	],
+	"result": {
+		"id": "project-red:carmine_core"
+	}
+}

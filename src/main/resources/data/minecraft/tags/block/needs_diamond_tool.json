@@ -1,8 +1,6 @@
 {
 	"values": [
 		"project-red:carmine_block",
-		"project-red:carmine_stairs",
-		"project-red:carmine_slab",
-		"project-red:carmine_wall"
+		"project-red:carmine_core"
 	]
 }

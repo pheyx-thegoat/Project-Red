@@ -1,0 +1,12 @@
+{
+	"type": "minecraft:crafting_shapeless",
+	"category": "redstone",
+	"ingredients": [
+		"project-red:carmine_ingot",
+		"minecraft:redstone_torch",
+		"minecraft:lever"
+	],
+	"result": {
+		"id": "project-red:remote_redstone_command_matrix"
+	}
+}

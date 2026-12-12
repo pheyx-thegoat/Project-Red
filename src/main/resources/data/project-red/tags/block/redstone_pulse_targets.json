@@ -1,0 +1,23 @@
+{
+	"values": [
+		"minecraft:tnt",
+		"minecraft:piston",
+		"minecraft:sticky_piston",
+		"minecraft:redstone_lamp",
+		"minecraft:dispenser",
+		"minecraft:dropper",
+		"minecraft:crafter",
+		"minecraft:note_block",
+		"minecraft:bell",
+		"minecraft:powered_rail",
+		"minecraft:activator_rail",
+		"minecraft:copper_bulb",
+		"minecraft:exposed_copper_bulb",
+		"minecraft:weathered_copper_bulb",
+		"minecraft:oxidized_copper_bulb",
+		"minecraft:waxed_copper_bulb",
+		"minecraft:waxed_exposed_copper_bulb",
+		"minecraft:waxed_weathered_copper_bulb",
+		"minecraft:waxed_oxidized_copper_bulb"
+	]
+}

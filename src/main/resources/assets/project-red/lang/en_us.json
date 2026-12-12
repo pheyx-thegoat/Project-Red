@@ -4,16 +4,21 @@
 	"item.project-red.carmine_ingot": "Carmine Ingot",
 	"item.project-red.carmine_nugget": "Carmine Nugget",
 	"block.project-red.carmine_block": "Block of Carmine",
-	"block.project-red.carmine_stairs": "Carmine Stairs",
-	"block.project-red.carmine_slab": "Carmine Slab",
-	"block.project-red.carmine_wall": "Carmine Wall",
+	"block.project-red.carmine_core": "Carmine Core",
+	"item.project-red.redstone_chunk": "Redstone Chunk",
 
 	"item.project-red.carmine_longsword": "Carmine Longsword",
-	"item.project-red.carmine_leviathan_axe": "Carmine Leviathan Axe",
+	"item.project-red.carmine_leviathan_axe": "Carmine Bulkhead Axe",
 	"item.project-red.carmine_scythe": "Carmine Scythe",
+	"item.project-red.precise_chisel": "Precise Chisel",
+	"item.project-red.remote_redstone_command_matrix": "Remote Redstone Command Matrix",
+
+	"tooltip.project-red.enchantments_disrupted": "⚠ ENCHANTMENTS DISRUPTED",
+	"tooltip.project-red.enchantments_disrupted.detail": "Suppressed while inside a Carmine Core field",
 
 	"enchantment.project-red.detonation": "Detonation",
 	"enchantment.project-red.pressure_point": "Pressure Point",
 	"enchantment.project-red.prey": "Prey",
-	"tag.item.project-red.enchantable.carmine_weapons": "Carmine Weapons"
+	"tag.item.project-red.enchantable.carmine_weapons": "Carmine Weapons",
+	"tag.block.project-red.redstone_pulse_targets": "Redstone Pulse Targets"
 }

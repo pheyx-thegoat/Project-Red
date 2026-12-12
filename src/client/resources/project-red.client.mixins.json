@@ -3,8 +3,10 @@
 	"package": "projectred.client.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"client": [
+		"AvatarRendererMixin",
 		"CameraShakeMixin",
-		"CrossbowHoldMixin"
+		"ItemInHandRendererMixin",
+		"PlayerModelMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

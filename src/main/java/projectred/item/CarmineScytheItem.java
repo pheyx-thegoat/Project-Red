@@ -29,7 +29,7 @@ public class CarmineScytheItem extends Item {
 
 	@Override
 	public InteractionResult use(Level level, Player player, InteractionHand hand) {
-		return tryPrey(level, player, player.getItemInHand(hand));
+		return tryPrey(level, player, hand);
 	}
 
 	@Override
@@ -37,12 +37,13 @@ public class CarmineScytheItem extends Item {
 		Player player = context.getPlayer();
 		if (player == null) return InteractionResult.PASS;
 
-		return tryPrey(context.getLevel(), player, context.getItemInHand());
+		return tryPrey(context.getLevel(), player, context.getHand());
 	}
 
-	private InteractionResult tryPrey(Level level, Player player, ItemStack stack) {
+	private InteractionResult tryPrey(Level level, Player player, InteractionHand hand) {
+		ItemStack stack = player.getItemInHand(hand);
 		if (!ModEnchantments.has(stack, ModEnchantments.PREY)) return InteractionResult.PASS;
-		if (level.isClientSide()) return InteractionResult.SUCCESS;
+		if (level.isClientSide()) return InteractionResult.CONSUME;
 		if (!(level instanceof ServerLevel serverLevel)) return InteractionResult.PASS;
 		if (player.getCooldowns().isOnCooldown(stack)) return InteractionResult.FAIL;
 
@@ -61,7 +62,7 @@ public class CarmineScytheItem extends Item {
 
 		serverLevel.playSound(null, player.getX(), player.getY(), player.getZ(),
 			SoundEvents.RESPAWN_ANCHOR_CHARGE, SoundSource.PLAYERS, 1.1F, 1.6F);
-		CarmineFx.prey(serverLevel, player, target);
+		CarmineFx.prey(player, hand, target);
 		return InteractionResult.SUCCESS;
 	}
 }

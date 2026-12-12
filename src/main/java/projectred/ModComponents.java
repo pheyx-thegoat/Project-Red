@@ -13,6 +13,7 @@ public class ModComponents {
 		DataComponentType.<Integer>builder()
 			.persistent(Codec.INT)
 			.networkSynchronized(ByteBufCodecs.VAR_INT)
+			.ignoreSwapAnimation()
 			.build()
 	);
 

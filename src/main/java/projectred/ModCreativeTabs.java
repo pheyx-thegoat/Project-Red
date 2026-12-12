@@ -39,12 +39,13 @@ public class ModCreativeTabs {
 		output.accept(ModItems.CARMINE_INGOT);
 		output.accept(ModItems.CARMINE_NUGGET);
 		output.accept(ModItems.CARMINE_BLOCK);
-		output.accept(ModItems.CARMINE_STAIRS);
-		output.accept(ModItems.CARMINE_SLAB);
-		output.accept(ModItems.CARMINE_WALL);
+		output.accept(ModItems.REDSTONE_CHUNK);
 		output.accept(ModItems.CARMINE_LONGSWORD);
-		output.accept(ModItems.CARMINE_LEVIATHAN_AXE);
+		output.accept(ModItems.CARMINE_BULKHEAD_AXE);
 		output.accept(ModItems.CARMINE_SCYTHE);
+		output.accept(ModItems.PRECISE_CHISEL);
+		output.accept(ModItems.REMOTE_REDSTONE_COMMAND_MATRIX);
+		output.accept(ModItems.CARMINE_CORE);
 		addBook(output, ModEnchantments.DETONATION);
 		addBook(output, ModEnchantments.PRESSURE_POINT);
 		addBook(output, ModEnchantments.PREY);

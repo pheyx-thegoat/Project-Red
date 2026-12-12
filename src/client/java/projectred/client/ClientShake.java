@@ -1,8 +1,8 @@
 package projectred.client;
 
 public class ClientShake {
-	private static final long DETONATION_MILLIS = 900L;
-	private static final long SMASH_MILLIS = 450L;
+	static final long DETONATION_MILLIS = 900L;
+	static final long SMASH_MILLIS = 450L;
 
 	private static long startedAt = -1L;
 	private static long durationMillis;
@@ -16,7 +16,7 @@ public class ClientShake {
 		trigger(0.55F, SMASH_MILLIS);
 	}
 
-	private static void trigger(float amount, long millis) {
+	static void trigger(float amount, long millis) {
 		long now = System.currentTimeMillis();
 		float remaining = remaining(now);
 		strength = remaining > 0.0F ? Math.max(amount, strength * remaining) : amount;

@@ -1,0 +1,10 @@
+{
+	"variants": {
+		"powered=false": {
+			"model": "project-red:block/carmine_core"
+		},
+		"powered=true": {
+			"model": "project-red:block/carmine_core_powered"
+		}
+	}
+}

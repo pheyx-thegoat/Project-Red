@@ -3,7 +3,7 @@
 	"id": "project-red",
 	"version": "${version}",
 	"name": "Project Red",
-	"description": "A red metal, a full block set, three weapons and a few enchantments to go with them.",
+	"description": "A red metal, three weapons, a few enchantments to go with them and some redstone tools.",
 	"authors": [
 		"Pheyx",
 		"Asher"

@@ -6,12 +6,11 @@ import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SlabBlock;
 import net.minecraft.world.level.block.SoundType;
-import net.minecraft.world.level.block.StairBlock;
-import net.minecraft.world.level.block.WallBlock;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
+import projectred.block.CarmineCoreBlock;
 
 public class ModBlocks {
 	public static final Block CARMINE_BLOCK = register(
@@ -19,21 +18,21 @@ public class ModBlocks {
 		Block::new,
 		BlockBehaviour.Properties.of()
 			.mapColor(MapColor.COLOR_RED)
-			.strength(5.0F, 6.0F)
+			.strength(50.0F, 3600000.0F)
 			.requiresCorrectToolForDrops()
 			.sound(SoundType.NETHERITE_BLOCK)
 	);
-	public static final Block CARMINE_STAIRS = register(
-		"carmine_stairs",
-		p -> new StairBlock(CARMINE_BLOCK.defaultBlockState(), p),
-		props()
+	public static final Block CARMINE_CORE = register(
+		"carmine_core",
+		CarmineCoreBlock::new,
+		BlockBehaviour.Properties.of()
+			.mapColor(MapColor.COLOR_RED)
+			.strength(50.0F, 3600000.0F)
+			.requiresCorrectToolForDrops()
+			.sound(SoundType.NETHERITE_BLOCK)
+			.lightLevel(state -> state.getValue(CarmineCoreBlock.POWERED) ? 10 : 0)
+			.pushReaction(PushReaction.BLOCK)
 	);
-	public static final Block CARMINE_SLAB = register("carmine_slab", SlabBlock::new, props());
-	public static final Block CARMINE_WALL = register("carmine_wall", WallBlock::new, props());
-
-	private static BlockBehaviour.Properties props() {
-		return BlockBehaviour.Properties.ofFullCopy(CARMINE_BLOCK);
-	}
 
 	private static <T extends Block> T register(
 		String name, Function<BlockBehaviour.Properties, T> factory, BlockBehaviour.Properties properties

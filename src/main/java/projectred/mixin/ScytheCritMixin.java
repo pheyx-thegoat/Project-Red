@@ -1,7 +1,6 @@
 package projectred.mixin;
 
 import net.minecraft.network.protocol.game.ClientboundSetEntityMotionPacket;
-import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -23,8 +22,8 @@ public abstract class ScytheCritMixin {
 
 		player.heal(1.0F);
 
-		if (player.level() instanceof ServerLevel level && target instanceof LivingEntity living) {
-			CarmineFx.crit(level, living);
+		if (target instanceof LivingEntity living) {
+			CarmineFx.reap(player, living);
 			yank(player, living);
 		}
 	}

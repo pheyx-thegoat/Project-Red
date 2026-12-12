@@ -1,18 +1,17 @@
 {
-	"type": "minecraft:crafting_shapeless",
+	"type": "minecraft:crafting_shaped",
 	"category": "misc",
-	"ingredients": [
-		"minecraft:redstone",
-		"minecraft:redstone",
-		"minecraft:redstone",
-		"minecraft:redstone",
-		"minecraft:iron_ingot",
-		"minecraft:iron_ingot",
-		"minecraft:netherite_ingot",
-		"minecraft:netherite_ingot"
+	"key": {
+		"N": "minecraft:netherite_scrap",
+		"I": "minecraft:iron_ingot",
+		"R": "project-red:redstone_chunk"
+	},
+	"pattern": [
+		"NIN",
+		"IRI",
+		"NIN"
 	],
 	"result": {
-		"id": "project-red:carmine_ingot",
-		"count": 2
+		"id": "project-red:carmine_ingot"
 	}
 }

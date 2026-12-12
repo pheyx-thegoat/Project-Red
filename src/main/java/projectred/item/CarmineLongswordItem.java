@@ -37,10 +37,7 @@ public class CarmineLongswordItem extends Item {
 		if (charge >= MAX_CHARGE) return;
 
 		stack.set(ModComponents.CHARGE, charge + 1);
-
-		if (attacker.level() instanceof ServerLevel level) {
-			CarmineFx.chargeGain(level, attacker, charge + 1);
-		}
+		CarmineFx.chargeGain(player, charge + 1);
 	}
 
 	@Override
@@ -55,15 +52,15 @@ public class CarmineLongswordItem extends Item {
 			if (detonation && !player.getCooldowns().isOnCooldown(stack)) {
 				ScreenShake.detonation();
 			}
-			return InteractionResult.SUCCESS;
+			return InteractionResult.CONSUME;
 		}
 
 		if (!(level instanceof ServerLevel serverLevel)) return InteractionResult.PASS;
 
 		if (detonation) {
-			detonate(serverLevel, player, stack);
+			detonate(serverLevel, player, hand, stack);
 		} else {
-			dash(serverLevel, player, stack, charge);
+			dash(serverLevel, player, hand, stack, charge);
 		}
 
 		return InteractionResult.SUCCESS;
@@ -95,7 +92,7 @@ public class CarmineLongswordItem extends Item {
 		return stack.getOrDefault(ModComponents.CHARGE, 0) > 0 ? 0xC81018 : super.getBarColor(stack);
 	}
 
-	private void dash(ServerLevel level, Player player, ItemStack stack, int charge) {
+	private void dash(ServerLevel level, Player player, InteractionHand hand, ItemStack stack, int charge) {
 		Vec3 dir = player.getLookAngle();
 		player.setDeltaMovement(dir.x * 1.8, Math.max(0.25, dir.y * 1.4 + 0.25), dir.z * 1.8);
 		player.hurtMarked = true;
@@ -104,15 +101,15 @@ public class CarmineLongswordItem extends Item {
 
 		level.playSound(null, player.getX(), player.getY(), player.getZ(),
 			SoundEvents.TRIDENT_RIPTIDE_1.value(), SoundSource.PLAYERS, 1.0F, 1.35F);
-		CarmineFx.dash(level, player, dir);
+		CarmineFx.dash(player, hand, charge - 1);
 	}
 
-	private void detonate(ServerLevel level, Player player, ItemStack stack) {
+	private void detonate(ServerLevel level, Player player, InteractionHand hand, ItemStack stack) {
 		double x = player.getX();
 		double y = player.getY() + 0.6;
 		double z = player.getZ();
 
-		CarmineFx.detonation(level, x, y, z);
+		CarmineFx.detonation(player, hand, new Vec3(x, y, z));
 		level.explode(
 			player,
 			level.damageSources().explosion(player, player),
