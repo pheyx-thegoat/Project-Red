@@ -19,7 +19,6 @@ with a full block set, three weapons and three enchantments to go with them!
 Use a chisel on a redstone ore to get redstone chunks
 =======
 Shapeless: 4 redstone, 2 iron ingots and 2 netherite ingots, which gives 2 carmine ingots.
->>>>>>> 262381c12dc7e6c5efd9de16e207c5141b5878ab
 
 A carmine ingot is crafted from one Redstone Chunk in the middle, iron ingots on the four sides and
 netherite scrap in the corners. 
