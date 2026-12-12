@@ -1,11 +1,9 @@
 # Project Red
 
-<<<<<<< HEAD
 A Fabric mod for Minecraft 26.2 We made for BHsmp. Adds carmine, a new material!
 =======
 A Fabric mod for Minecraft 26.2. Adds carmine, a metal made from redstone, iron and netherite,
 with a full block set, three weapons and three enchantments to go with them!
->>>>>>> 262381c12dc7e6c5efd9de16e207c5141b5878ab
 
 ## Requirements
 
@@ -18,7 +16,6 @@ with a full block set, three weapons and three enchantments to go with them!
 
 ## Carmine
 
-<<<<<<< HEAD
 Use a chisel on a redstone ore to get redstone chunks
 =======
 Shapeless: 4 redstone, 2 iron ingots and 2 netherite ingots, which gives 2 carmine ingots.
@@ -27,7 +24,6 @@ Shapeless: 4 redstone, 2 iron ingots and 2 netherite ingots, which gives 2 carmi
 A carmine ingot is crafted from one Redstone Chunk in the middle, iron ingots on the four sides and
 netherite scrap in the corners. 
 
-<<<<<<< HEAD
 ## Weapons
 
 **Carmine Longsword** 
@@ -56,26 +52,22 @@ Activates nearby redstone remotely (duh)
 
 Power it with redstone :)
 
-=======
-**Carmine Longsword** — 
-Each hit that lands adds a charge, up to three, drawn above the durability bar. Right clicking
-spends a charge on a dash. At three charges, right clicking with Detonation detonates instead.
 
-**Carmine Leviathan Axe** — 
-Strength I while it is held in either hand. Right click 
-the ground while standing on it to slam.
+**Carmine Longsword** 
+Each hit that lands adds a charge, up to three.
 
-**Carmine Scythe** — 
+**Carmine Leviathan Axe** 
+Right click the ground while standing on it to slam.
+
+**Carmine Scythe** 
 Critical hits heal half a heart and drag the target toward you.
 
 ## Enchantments
 
-- **Detonation** — longsword only. Unlocks the full charge blast.
-- **Pressure Point** — Axe only. +4 damage against a player wearing no netherite armour.
-- **Prey** — scythe only. Right click to mark a random player within 100 blocks with Glowing for
-  10 seconds, with a 30 second cooldown.
+- **Detonation** — longsword only.
+- **Pressure Point** — Axe only. 
+- **Prey** — scythe only.
 
->>>>>>> 262381c12dc7e6c5efd9de16e207c5141b5878ab
 ## Authors
 
 - Pheyx
