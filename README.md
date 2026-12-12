@@ -1,9 +1,6 @@
 # Project Red
 
 A Fabric mod for Minecraft 26.2 We made for BHsmp. Adds carmine, a new material!
-=======
-A Fabric mod for Minecraft 26.2. Adds carmine, a metal made from redstone, iron and netherite,
-with a full block set, three weapons and three enchantments to go with them!
 
 ## Requirements
 
@@ -17,23 +14,9 @@ with a full block set, three weapons and three enchantments to go with them!
 ## Carmine
 
 Use a chisel on a redstone ore to get redstone chunks
-=======
-Shapeless: 4 redstone, 2 iron ingots and 2 netherite ingots, which gives 2 carmine ingots.
 
 A carmine ingot is crafted from one Redstone Chunk in the middle, iron ingots on the four sides and
 netherite scrap in the corners. 
-
-## Weapons
-
-**Carmine Longsword** 
-Each hit that lands adds a charge, up to three. Right clicking 
-spends a charge on a dash.
-
-**Carmine Bulkhead Axe** 
-Right click the ground to slam. 
-
-**Carmine Scythe** 
-Crits heal half a heart and drag the target toward you.
 
 ## Enchantments
 
@@ -41,7 +24,7 @@ Crits heal half a heart and drag the target toward you.
 **Pressure Point** — Axe exclusive
 **Prey** — Scythe exclusive
 
-## Redstone tools
+## Weapons
 
 **Remote Redstone Command Matrix** 
 
