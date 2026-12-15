@@ -3,19 +3,19 @@
 	"category": "misc",
 	"key": {
 		"N": "project-red:carmine_nugget",
-		"S": "minecraft:netherite_scrap",
+		"F": "minecraft:rotten_flesh",
 		"B": "minecraft:book"
 	},
 	"pattern": [
-		"NSN",
-		"SBS",
-		"NSN"
+		"NFN",
+		"FBF",
+		"NFN"
 	],
 	"result": {
 		"id": "minecraft:enchanted_book",
 		"components": {
 			"minecraft:stored_enchantments": {
-				"project-red:pressure_point": 1
+				"project-red:whiplash": 1
 			}
 		}
 	}

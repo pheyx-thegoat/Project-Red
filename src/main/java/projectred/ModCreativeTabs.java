@@ -46,8 +46,9 @@ public class ModCreativeTabs {
 		output.accept(ModItems.PRECISE_CHISEL);
 		output.accept(ModItems.REMOTE_REDSTONE_COMMAND_MATRIX);
 		output.accept(ModItems.CARMINE_CORE);
+		output.accept(ModItems.CARMINE_SURGE_PROTECTOR);
 		addBook(output, ModEnchantments.DETONATION);
-		addBook(output, ModEnchantments.PRESSURE_POINT);
+		addBook(output, ModEnchantments.WHIPLASH);
 		addBook(output, ModEnchantments.PREY);
 	}
 

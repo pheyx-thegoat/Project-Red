@@ -1,10 +1,10 @@
 package projectred.block;
 
 import com.mojang.serialization.MapCodec;
-import net.minecraft.core.BlockPos;
-import net.minecraft.core.particles.DustParticleOptions;
 import net.fabricmc.fabric.api.networking.v1.PlayerLookup;
 import net.fabricmc.fabric.api.networking.v1.ServerPlayNetworking;
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.particles.DustParticleOptions;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.util.RandomSource;
@@ -25,7 +25,7 @@ public class CarmineCoreBlock extends Block {
 	public static final MapCodec<CarmineCoreBlock> CODEC = simpleCodec(CarmineCoreBlock::new);
 	public static final BooleanProperty POWERED = BlockStateProperties.POWERED;
 	private static final DustParticleOptions IDLE_DUST = new DustParticleOptions(0x4A0A0D, 0.6F);
-	private static final float SHAKE_RANGE = 12.0F;
+	private static final float SHAKE_RANGE = 200.0F;
 
 	public CarmineCoreBlock(BlockBehaviour.Properties properties) {
 		super(properties);

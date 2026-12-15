@@ -137,19 +137,19 @@ public class CarmineEffects {
 		}
 	}
 
-	public static void smash(ClientLevel level, Vec3 impact) {
+	public static void smash(ClientLevel level, Vec3 impact, double radius, int holdUntil) {
 		RandomSource random = level.getRandom();
 		double surface = Math.floor(impact.y) + 0.05;
 		BlockState ground = level.getBlockState(BlockPos.containing(impact.x, surface - 0.5, impact.z));
 
-		level.addParticle(ModParticles.SHOCKWAVE, impact.x, surface, impact.z, 4.5, 0.0, 0.0);
+		level.addParticle(ModParticles.SHOCKWAVE, impact.x, surface, impact.z, radius, 0.0, holdUntil);
 		level.addParticle(ParticleTypes.EXPLOSION, impact.x, surface + 0.3, impact.z, 0.0, 0.0, 0.0);
 
 		if (ground.getRenderShape() != RenderShape.INVISIBLE) {
 			BlockParticleOption pillar = new BlockParticleOption(ParticleTypes.DUST_PILLAR, ground);
-			for (int i = 0; i < 28; i++) {
+			for (int i = 0; i < (int)(radius * 6.0); i++) {
 				double angle = random.nextDouble() * Math.PI * 2.0;
-				double distance = 0.6 + random.nextDouble() * 3.9;
+				double distance = 0.6 + random.nextDouble() * (radius - 0.6);
 				level.addParticle(
 					pillar, impact.x + Math.cos(angle) * distance, surface + 0.1, impact.z + Math.sin(angle) * distance,
 					0.0, 0.3 + random.nextDouble() * 0.3, 0.0
@@ -159,7 +159,7 @@ public class CarmineEffects {
 
 		for (int i = 0; i < 18; i++) {
 			double angle = Math.PI * 2.0 * i / 18 + random.nextDouble() * 0.2;
-			double speed = 0.35 + random.nextDouble() * 0.25;
+			double speed = (0.35 + random.nextDouble() * 0.25) * radius / 4.5;
 			level.addParticle(
 				ModParticles.CARMINE_SPARK, impact.x, surface + 0.2, impact.z,
 				Math.cos(angle) * speed, 0.05 + random.nextDouble() * 0.1, Math.sin(angle) * speed
@@ -178,8 +178,33 @@ public class CarmineEffects {
 		for (int i = 0; i < 8; i++) {
 			double angle = random.nextDouble() * Math.PI * 2.0;
 			level.addParticle(
-				ParticleTypes.CLOUD, impact.x + Math.cos(angle) * 4.0, surface + 0.2, impact.z + Math.sin(angle) * 4.0,
+				ParticleTypes.CLOUD, impact.x + Math.cos(angle) * (radius - 0.5), surface + 0.2, impact.z + Math.sin(angle) * (radius - 0.5),
 				0.0, 0.02, 0.0
+			);
+		}
+	}
+
+	public static void whiplash(ClientLevel level, Vec3 impact, double radius) {
+		RandomSource random = level.getRandom();
+		double surface = Math.floor(impact.y) + 0.05;
+		level.addParticle(ModParticles.SHOCKWAVE, impact.x, surface + 0.05, impact.z, radius, 1.0, 0.0);
+
+		for (int i = 0; i < 36; i++) {
+			double angle = Math.PI * 2.0 * i / 36 + random.nextDouble() * 0.15;
+			double distance = radius * (0.85 + random.nextDouble() * 0.15);
+			double speed = distance / 9.0;
+			level.addParticle(
+				ModParticles.CARMINE_SPARK, impact.x + Math.cos(angle) * distance, surface + 0.3, impact.z + Math.sin(angle) * distance,
+				-Math.cos(angle) * speed, 0.02, -Math.sin(angle) * speed
+			);
+		}
+
+		for (int i = 0; i < 12; i++) {
+			double angle = random.nextDouble() * Math.PI * 2.0;
+			double distance = radius * (0.5 + random.nextDouble() * 0.5);
+			level.addParticle(
+				ParticleTypes.CLOUD, impact.x + Math.cos(angle) * distance, surface + 0.2, impact.z + Math.sin(angle) * distance,
+				-Math.cos(angle) * 0.4, 0.0, -Math.sin(angle) * 0.4
 			);
 		}
 	}

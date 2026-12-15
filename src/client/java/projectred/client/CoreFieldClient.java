@@ -1,32 +1,31 @@
 package projectred.client;
 
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
-import net.minecraft.ChatFormatting;
+import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.player.LocalPlayer;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.component.DataComponents;
-import net.minecraft.network.chat.Component;
-import net.minecraft.world.item.Item;
-import net.minecraft.world.item.ItemStack;
-import net.minecraft.world.item.TooltipFlag;
-import net.minecraft.world.item.enchantment.ItemEnchantments;
+import net.minecraft.resources.Identifier;
+import net.minecraft.util.ARGB;
+import net.minecraft.util.Mth;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 import projectred.network.CoreStatePayload;
-import projectred.network.DisruptionPayload;
 import projectred.redstone.CarmineCoreFields;
-import projectred.redstone.EnchantmentDisruption;
 
 public class CoreFieldClient {
 	private static final double VISIBLE_RANGE = CarmineCoreFields.RADIUS + 64.0;
+	private static final Identifier VIGNETTE = Identifier.withDefaultNamespace("textures/misc/vignette.png");
 
 	private static final Map<BlockPos, Long> ACTIVE = new HashMap<>();
 	private static final Map<BlockPos, Long> COLLAPSING = new HashMap<>();
 	private static @Nullable ClientLevel activeLevel;
-	private static boolean disrupted;
+	private static float hazard;
+	private static float previousHazard;
 
 	public static void onCoreState(CoreStatePayload payload, Minecraft client) {
 		ClientLevel level = client.level;
@@ -58,12 +57,10 @@ public class CoreFieldClient {
 		}
 	}
 
-	public static void onDisruption(DisruptionPayload payload) {
-		disrupted = payload.disrupted();
-	}
-
 	public static void tick(Minecraft client) {
-		EnchantmentDisruption.setClientPlayer(disrupted ? client.player : null);
+		float target = targetHazard(client);
+		previousHazard = hazard;
+		hazard = target < 0.001F && hazard < 0.01F ? 0.0F : Mth.lerp(target > hazard ? 0.2F : 0.5F, hazard, target);
 
 		if (client.level != activeLevel) return;
 
@@ -100,23 +97,56 @@ public class CoreFieldClient {
 		});
 	}
 
+	public static float hazard(float partialTick) {
+		return Mth.lerp(partialTick, previousHazard, hazard);
+	}
+
+	public static float @Nullable [] sway(float partialTick) {
+		float strength = Mth.clamp((hazard(partialTick) - 0.6F) / 0.4F, 0.0F, 1.0F);
+		if (strength <= 0.0F || activeLevel == null) return null;
+
+		float time = activeLevel.getGameTime() + partialTick;
+		float amplitude = 1.4F * strength;
+		return new float[] {
+			amplitude * (Mth.sin(time * 0.045F) + 0.4F * Mth.sin(time * 0.13F)),
+			amplitude * 0.6F * Mth.sin(time * 0.07F + 1.3F)
+		};
+	}
+
+	public static void renderVignette(GuiGraphicsExtractor graphics, DeltaTracker deltaTracker) {
+		float strength = hazard(deltaTracker.getGameTimeDeltaPartialTick(false));
+		if (strength <= 0.0F) return;
+
+		int color = ARGB.colorFromFloat(1.0F, strength * 0.35F, strength, strength);
+		int width = graphics.guiWidth();
+		int height = graphics.guiHeight();
+		graphics.blit(RenderPipelines.VIGNETTE, VIGNETTE, 0, 0, 0.0F, 0.0F, width, height, width, height, color);
+	}
+
 	public static void clear() {
 		ACTIVE.clear();
 		COLLAPSING.clear();
 		activeLevel = null;
-		disrupted = false;
-		EnchantmentDisruption.setClientPlayer(null);
+		hazard = 0.0F;
+		previousHazard = 0.0F;
+	}
+
+	private static float targetHazard(Minecraft client) {
+		LocalPlayer player = client.player;
+		if (player == null || client.level != activeLevel || player.isSpectator() || CarmineCoreFields.isProtected(player)) return 0.0F;
+
+		double nearest = Double.MAX_VALUE;
+		for (BlockPos core : ACTIVE.keySet()) {
+			nearest = Math.min(nearest, player.position().distanceTo(Vec3.atCenterOf(core)));
+		}
+		if (nearest > CarmineCoreFields.RADIUS) return 0.0F;
+		if (nearest > 70.0) return (float)Mth.map(nearest, 70.0, CarmineCoreFields.RADIUS, 0.4, 0.1);
+		if (nearest > 40.0) return (float)Mth.map(nearest, 40.0, 70.0, 0.7, 0.4);
+		if (nearest > 15.0) return (float)Mth.map(nearest, 15.0, 40.0, 0.93, 0.7);
+		return (float)Mth.map(nearest, 0.0, 15.0, 1.0, 0.93);
 	}
 
 	public interface ShellConsumer {
 		void accept(BlockPos core, double radius, float strength);
-	}
-
-	public static void appendTooltip(ItemStack stack, Item.TooltipContext context, TooltipFlag flag, List<Component> lines) {
-		if (!disrupted || stack.getOrDefault(DataComponents.ENCHANTMENTS, ItemEnchantments.EMPTY).isEmpty()) return;
-
-		int below = Math.min(1, lines.size());
-		lines.add(below, Component.translatable("tooltip.project-red.enchantments_disrupted").withStyle(ChatFormatting.RED));
-		lines.add(below + 1, Component.translatable("tooltip.project-red.enchantments_disrupted.detail").withStyle(ChatFormatting.DARK_RED));
 	}
 }

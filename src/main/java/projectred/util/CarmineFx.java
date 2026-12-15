@@ -27,8 +27,12 @@ public class CarmineFx {
 		send(player, WeaponAction.DETONATE, hand, center, 0);
 	}
 
-	public static void smash(Player player, InteractionHand hand, Vec3 impact) {
-		send(player, WeaponAction.SMASH, hand, impact, 0);
+	public static void smash(Player player, InteractionHand hand, Vec3 impact, boolean whiplash) {
+		send(player, WeaponAction.SMASH, hand, impact, whiplash ? 1 : 0);
+	}
+
+	public static void whiplash(Player player, InteractionHand hand, Vec3 impact) {
+		send(player, WeaponAction.WHIPLASH, hand, impact, 0);
 	}
 
 	public static void reap(Player player, LivingEntity target) {

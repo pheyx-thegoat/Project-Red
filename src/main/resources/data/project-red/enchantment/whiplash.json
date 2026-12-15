@@ -1,7 +1,7 @@
 {
 	"anvil_cost": 8,
 	"description": {
-		"translate": "enchantment.project-red.pressure_point"
+		"translate": "enchantment.project-red.whiplash"
 	},
 	"effects": {},
 	"max_cost": {
@@ -13,10 +13,10 @@
 		"base": 15,
 		"per_level_above_first": 0
 	},
-	"primary_items": "#project-red:enchantable/carmine_weapons",
+	"primary_items": "project-red:carmine_leviathan_axe",
 	"slots": [
 		"mainhand"
 	],
-	"supported_items": "#project-red:enchantable/carmine_weapons",
+	"supported_items": "project-red:carmine_leviathan_axe",
 	"weight": 2
 }

@@ -12,12 +12,22 @@
 	"item.project-red.carmine_scythe": "Carmine Scythe",
 	"item.project-red.precise_chisel": "Precise Chisel",
 	"item.project-red.remote_redstone_command_matrix": "Remote Redstone Command Matrix",
+	"item.project-red.carmine_surge_protector": "Carmine Surge Protector",
 
-	"tooltip.project-red.enchantments_disrupted": "⚠ ENCHANTMENTS DISRUPTED",
-	"tooltip.project-red.enchantments_disrupted.detail": "Suppressed while inside a Carmine Core field",
+	"effect.project-red.redstone_radiation_sickness": "Redstone Radiation Sickness",
+
+	"advancements.project-red.carmine_ingot.title": "First we mine, then we craft (A carmine ingot)",
+	"advancements.project-red.carmine_ingot.description": "Craft a carmine ingot",
+	"advancements.project-red.carmine_longsword.title": "Plagiarizing Winsweep...again.",
+	"advancements.project-red.carmine_longsword.description": "craft a carmine longsword",
+
+	"death.attack.project-red.field_surge": "%1$s was torn apart trying to leave a Carmine Core field",
+	"death.attack.project-red.field_surge.player": "%1$s was torn apart trying to leave a Carmine Core field",
+	"death.attack.project-red.bugzapper": "%1$s was eradicated by the Bugzapper Protocol",
+	"death.attack.project-red.bugzapper.player": "%1$s was eradicated by the Bugzapper Protocol",
 
 	"enchantment.project-red.detonation": "Detonation",
-	"enchantment.project-red.pressure_point": "Pressure Point",
+	"enchantment.project-red.whiplash": "Whiplash",
 	"enchantment.project-red.prey": "Prey",
 	"tag.item.project-red.enchantable.carmine_weapons": "Carmine Weapons",
 	"tag.block.project-red.redstone_pulse_targets": "Redstone Pulse Targets"

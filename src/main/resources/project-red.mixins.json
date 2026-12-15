@@ -3,12 +3,9 @@
 	"package": "projectred.mixin",
 	"compatibilityLevel": "JAVA_25",
 	"mixins": [
-		"EnchantmentHelperMixin",
-		"ItemStackEnchantmentsMixin",
 		"LevelSignalMixin",
-		"PressurePointMixin",
-		"ScytheCritMixin",
-		"ServerPlayerGameModeMixin"
+		"RadiationSicknessDamageMixin",
+		"ScytheCritMixin"
 	],
 	"injectors": {
 		"defaultRequire": 1

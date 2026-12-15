@@ -1,0 +1,14 @@
+{
+	"type": "minecraft:crafting_shaped",
+	"category": "equipment",
+	"key": {
+		"C": "project-red:carmine_ingot"
+	},
+	"pattern": [
+		"CCC",
+		"C C"
+	],
+	"result": {
+		"id": "project-red:carmine_surge_protector"
+	}
+}

@@ -19,10 +19,16 @@ public class FieldShellRenderer {
 	private static final float RED = 1.0F;
 	private static final float GREEN = 0.12F;
 	private static final float BLUE = 0.15F;
-	private static final float FILL = 0.13F;
+	private static final float FILL = 0.15F;
 	private static final float RIM = 0.55F;
 	private static final float BAND = 0.5F;
 	private static final float SWEEP = 0.6F;
+	private static final int BEAM_SEGMENTS = 40;
+	private static final float[][] BEAM_LAYERS = {
+		{0.12F, 1.0F, 0.55F, 0.5F, 0.95F},
+		{0.35F, 1.0F, 0.2F, 0.2F, 0.55F},
+		{0.9F, 1.0F, 0.1F, 0.12F, 0.18F}
+	};
 
 	public static void render(LevelRenderContext context) {
 		Minecraft client = Minecraft.getInstance();
@@ -71,8 +77,41 @@ public class FieldShellRenderer {
 				latitude(pose, buffer, BAND, Mth.PI * parallel / (PARALLELS + 1), halfWidth);
 			}
 
+			beam(pose, buffer);
+
 			float sweep = (time * 0.006F) % 1.0F;
 			latitude(pose, buffer, SWEEP, Mth.PI * (0.05F + 0.9F * sweep), halfWidth * 3.0F);
+			latitude(pose, buffer, SWEEP * 0.7F, Mth.PI * (0.95F - 0.9F * ((time * 0.0045F) % 1.0F)), halfWidth * 2.0F);
+		}
+
+		private void beam(PoseStack.Pose pose, VertexConsumer buffer) {
+			float top = radius;
+			float bottom = Math.min(0.5F, top);
+			if (top - bottom < 0.05F) return;
+
+			float horizontal = Mth.sqrt(eye.x * eye.x + eye.z * eye.z);
+			float sideX = horizontal < 1.0E-4F ? 1.0F : -eye.z / horizontal;
+			float sideZ = horizontal < 1.0E-4F ? 0.0F : eye.x / horizontal;
+
+			for (float[] layer : BEAM_LAYERS) {
+				float width = layer[0];
+				for (int segment = 0; segment < BEAM_SEGMENTS; segment++) {
+					float y0 = Mth.lerp((float)segment / BEAM_SEGMENTS, bottom, top);
+					float y1 = Mth.lerp((float)(segment + 1) / BEAM_SEGMENTS, bottom, top);
+					float a0 = beamAlpha(layer[4], y0, top);
+					float a1 = beamAlpha(layer[4], y1, top);
+					buffer.addVertex(pose, -sideX * width, y0, -sideZ * width).setColor(layer[1], layer[2], layer[3], a0);
+					buffer.addVertex(pose, sideX * width, y0, sideZ * width).setColor(layer[1], layer[2], layer[3], a0);
+					buffer.addVertex(pose, sideX * width, y1, sideZ * width).setColor(layer[1], layer[2], layer[3], a1);
+					buffer.addVertex(pose, -sideX * width, y1, -sideZ * width).setColor(layer[1], layer[2], layer[3], a1);
+				}
+			}
+		}
+
+		private float beamAlpha(float base, float y, float top) {
+			float pulse = 0.8F + 0.2F * Mth.sin(y * 0.35F - time * 0.5F);
+			float tip = Math.min(1.0F, (top - y) / Math.max(1.0F, top * 0.08F));
+			return Mth.clamp(base * pulse * Math.min(strength, 1.0F) * (0.35F + 0.65F * tip), 0.0F, 0.95F);
 		}
 
 		private void latitude(PoseStack.Pose pose, VertexConsumer buffer, float alpha, float theta, float halfWidth) {
@@ -107,7 +146,7 @@ public class FieldShellRenderer {
 			float vz = z - eye.z;
 			float facing = Math.abs(nx * vx + ny * vy + nz * vz) / Math.max(1.0E-4F, Mth.sqrt(vx * vx + vy * vy + vz * vz));
 			float rim = 1.0F - facing;
-			float shimmer = 0.025F * Mth.sin(time * 0.08F + theta * 9.0F + phi * 4.0F);
+			float shimmer = 0.05F * Mth.sin(time * 0.08F + theta * 9.0F + phi * 4.0F) + 0.03F * Mth.sin(time * 0.21F - theta * 17.0F + phi * 11.0F);
 			float a = Mth.clamp(strength * (alpha + RIM * rim * rim + shimmer), 0.0F, 0.9F);
 			buffer.addVertex(pose, x, y, z).setColor(RED, GREEN, BLUE, a);
 		}

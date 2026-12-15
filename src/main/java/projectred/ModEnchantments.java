@@ -8,7 +8,7 @@ import net.minecraft.world.item.enchantment.Enchantment;
 
 public class ModEnchantments {
 	public static final ResourceKey<Enchantment> DETONATION = key("detonation");
-	public static final ResourceKey<Enchantment> PRESSURE_POINT = key("pressure_point");
+	public static final ResourceKey<Enchantment> WHIPLASH = key("whiplash");
 	public static final ResourceKey<Enchantment> PREY = key("prey");
 
 	private static ResourceKey<Enchantment> key(String name) {

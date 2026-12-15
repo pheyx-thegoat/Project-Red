@@ -1,11 +1,14 @@
 package projectred;
 
+import java.util.Map;
 import java.util.function.Function;
 import net.minecraft.core.Registry;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.tags.TagKey;
 import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.Rarity;
@@ -13,6 +16,9 @@ import net.minecraft.world.item.SwingAnimationType;
 import net.minecraft.world.item.ToolMaterial;
 import net.minecraft.world.item.component.AttackRange;
 import net.minecraft.world.item.component.SwingAnimation;
+import net.minecraft.world.item.equipment.ArmorMaterial;
+import net.minecraft.world.item.equipment.ArmorType;
+import net.minecraft.world.item.equipment.EquipmentAssets;
 import net.minecraft.world.level.block.Block;
 import projectred.item.CarmineBulkheadAxeItem;
 import projectred.item.CarmineLongswordItem;
@@ -21,11 +27,22 @@ import projectred.item.CommandMatrixItem;
 import projectred.item.PreciseChiselItem;
 
 public class ModItems {
+	private static final ArmorMaterial CARMINE_ARMOR = new ArmorMaterial(
+		40,
+		Map.of(ArmorType.HELMET, 3),
+		15,
+		SoundEvents.ARMOR_EQUIP_NETHERITE,
+		3.0F,
+		0.1F,
+		TagKey.create(Registries.ITEM, ProjectRed.id("repairs_carmine_armor")),
+		ResourceKey.create(EquipmentAssets.ROOT_ID, ProjectRed.id("carmine_surge_protector"))
+	);
+
 	public static final Item CARMINE_INGOT = register("carmine_ingot", Item::new, new Item.Properties());
 	public static final Item CARMINE_NUGGET = register("carmine_nugget", Item::new, new Item.Properties());
 
-	public static final Item CARMINE_BLOCK = blockItem("carmine_block", ModBlocks.CARMINE_BLOCK);
-	public static final Item CARMINE_CORE = blockItem("carmine_core", ModBlocks.CARMINE_CORE);
+	public static final Item CARMINE_BLOCK = blockItem("carmine_block", ModBlocks.CARMINE_BLOCK, new Item.Properties());
+	public static final Item CARMINE_CORE = blockItem("carmine_core", ModBlocks.CARMINE_CORE, new Item.Properties().rarity(Rarity.RARE));
 	public static final Item REDSTONE_CHUNK = register("redstone_chunk", Item::new, new Item.Properties());
 
 	public static final Item CARMINE_LONGSWORD = register(
@@ -54,6 +71,12 @@ public class ModItems {
 			.rarity(Rarity.RARE)
 	);
 
+	public static final Item CARMINE_SURGE_PROTECTOR = register(
+		"carmine_surge_protector",
+		Item::new,
+		new Item.Properties().humanoidArmor(CARMINE_ARMOR, ArmorType.HELMET).fireResistant().rarity(Rarity.RARE)
+	);
+
 	public static final Item PRECISE_CHISEL = register("precise_chisel", PreciseChiselItem::new, new Item.Properties().stacksTo(1));
 	public static final Item REMOTE_REDSTONE_COMMAND_MATRIX = register(
 		"remote_redstone_command_matrix",
@@ -66,12 +89,12 @@ public class ModItems {
 		return Registry.register(BuiltInRegistries.ITEM, key, factory.apply(properties.setId(key)));
 	}
 
-	private static Item blockItem(String name, Block block) {
+	private static Item blockItem(String name, Block block, Item.Properties properties) {
 		ResourceKey<Item> key = ResourceKey.create(Registries.ITEM, ProjectRed.id(name));
 		return Registry.register(
 			BuiltInRegistries.ITEM,
 			key,
-			new BlockItem(block, new Item.Properties().setId(key).useBlockDescriptionPrefix())
+			new BlockItem(block, properties.setId(key).useBlockDescriptionPrefix())
 		);
 	}
 

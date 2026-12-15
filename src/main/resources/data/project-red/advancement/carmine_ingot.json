@@ -1,0 +1,43 @@
+{
+	"criteria": {
+		"carmine_ingot": {
+			"trigger": "minecraft:recipe_crafted",
+			"conditions": {
+				"recipe_id": "project-red:carmine_ingot"
+			}
+		},
+		"carmine_ingot_from_block": {
+			"trigger": "minecraft:recipe_crafted",
+			"conditions": {
+				"recipe_id": "project-red:carmine_ingot_from_block"
+			}
+		},
+		"carmine_ingot_from_nuggets": {
+			"trigger": "minecraft:recipe_crafted",
+			"conditions": {
+				"recipe_id": "project-red:carmine_ingot_from_nuggets"
+			}
+		}
+	},
+	"display": {
+		"icon": {
+			"id": "project-red:carmine_ingot"
+		},
+		"title": {
+			"translate": "advancements.project-red.carmine_ingot.title"
+		},
+		"description": {
+			"translate": "advancements.project-red.carmine_ingot.description"
+		},
+		"background": "project-red:block/carmine_block",
+		"show_toast": true,
+		"announce_to_chat": true
+	},
+	"requirements": [
+		[
+			"carmine_ingot",
+			"carmine_ingot_from_block",
+			"carmine_ingot_from_nuggets"
+		]
+	]
+}

@@ -43,6 +43,8 @@ public class WeaponAnimations {
 		if (!(entity instanceof LivingEntity living)) return;
 
 		WeaponMotion motion = WeaponMotion.of(action);
+		if (motion == null) return;
+
 		Item item = living.getItemInHand(hand).getItem();
 		PLAYING.put(entity.getId(), new Playback(motion, hand, item, entity.tickCount));
 	}

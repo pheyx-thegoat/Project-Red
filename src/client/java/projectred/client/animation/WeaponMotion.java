@@ -5,6 +5,7 @@ import net.minecraft.client.animation.AnimationDefinition;
 import net.minecraft.client.animation.Keyframe;
 import net.minecraft.client.animation.KeyframeAnimations;
 import org.joml.Vector3f;
+import org.jspecify.annotations.Nullable;
 import projectred.network.WeaponAction;
 
 enum WeaponMotion {
@@ -150,7 +151,7 @@ enum WeaponMotion {
 		this.thirdPerson = thirdPerson;
 	}
 
-	static WeaponMotion of(WeaponAction action) {
+	static @Nullable WeaponMotion of(WeaponAction action) {
 		return switch (action) {
 			case CHARGE -> CHARGE;
 			case DASH -> LUNGE;
@@ -160,6 +161,7 @@ enum WeaponMotion {
 			case PREY -> CALL;
 			case CHIP -> CHIP;
 			case PULSE -> PULSE;
+			case WHIPLASH -> null;
 		};
 	}
 

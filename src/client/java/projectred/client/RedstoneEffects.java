@@ -135,10 +135,18 @@ public class RedstoneEffects {
 			}
 		}
 
-		if (distance < radius && random.nextInt(2) == 0) {
-			Vec3 point = camera.add(spread(random, 10.0));
-			Vec3 drift = spread(random, 0.03);
-			level.addParticle(ModParticles.FIELD_MOTE, point.x, point.y, point.z, drift.x, drift.y, drift.z);
+		if (distance < radius) {
+			double depth = 1.0 - distance / radius;
+			int motes = 1 + (int)(depth * depth * 8.0);
+			for (int i = 0; i < motes; i++) {
+				Vec3 point = camera.add(spread(random, 10.0 - 5.0 * depth));
+				Vec3 pull = center.subtract(point).normalize().scale(0.02 + 0.12 * depth).add(spread(random, 0.02));
+				level.addParticle(ModParticles.FIELD_MOTE, point.x, point.y, point.z, pull.x, pull.y, pull.z);
+			}
+			if (random.nextDouble() < depth * depth) {
+				Vec3 point = camera.add(spread(random, 4.0));
+				level.addParticle(REDSTONE_DUST, point.x, point.y, point.z, 0.0, 0.0, 0.0);
+			}
 		}
 
 		if (distance < 32.0) {

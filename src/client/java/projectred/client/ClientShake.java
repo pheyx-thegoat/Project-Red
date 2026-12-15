@@ -1,5 +1,7 @@
 package projectred.client;
 
+import org.jspecify.annotations.Nullable;
+
 public class ClientShake {
 	static final long DETONATION_MILLIS = 900L;
 	static final long SMASH_MILLIS = 450L;
@@ -33,7 +35,7 @@ public class ClientShake {
 		return 1.0F - (float)elapsed / (float)durationMillis;
 	}
 
-	public static float[] sample() {
+	public static float @Nullable [] sample() {
 		float remaining = remaining(System.currentTimeMillis());
 		if (remaining <= 0.0F) return null;
 

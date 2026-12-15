@@ -1,0 +1,27 @@
+{
+	"parent": "project-red:carmine_ingot",
+	"criteria": {
+		"carmine_longsword": {
+			"trigger": "minecraft:recipe_crafted",
+			"conditions": {
+				"recipe_id": "project-red:carmine_longsword"
+			}
+		}
+	},
+	"display": {
+		"icon": {
+			"id": "project-red:carmine_longsword"
+		},
+		"title": {
+			"translate": "advancements.project-red.carmine_longsword.title"
+		},
+		"description": {
+			"translate": "advancements.project-red.carmine_longsword.description"
+		}
+	},
+	"requirements": [
+		[
+			"carmine_longsword"
+		]
+	]
+}

@@ -2,11 +2,11 @@ package projectred.client;
 
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.item.v1.ItemTooltipCallback;
-import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayConnectionEvents;
 import net.fabricmc.fabric.api.client.networking.v1.ClientPlayNetworking;
 import net.fabricmc.fabric.api.client.particle.v1.ParticleProviderRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.hud.HudElementRegistry;
+import net.fabricmc.fabric.api.client.rendering.v1.level.LevelRenderEvents;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.player.LocalPlayer;
@@ -14,6 +14,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.phys.Vec3;
 import org.jspecify.annotations.Nullable;
 import projectred.ModParticles;
+import projectred.ProjectRed;
 import projectred.client.animation.WeaponAnimations;
 import projectred.client.particle.CarmineShardParticle;
 import projectred.client.particle.CarmineSparkParticle;
@@ -23,8 +24,9 @@ import projectred.client.particle.PulseTileParticle;
 import projectred.client.particle.RedstoneSparkParticle;
 import projectred.client.particle.RedstoneStreakParticle;
 import projectred.client.particle.ShockwaveParticle;
+import projectred.item.CarmineBulkheadAxeItem;
 import projectred.network.CoreStatePayload;
-import projectred.network.DisruptionPayload;
+import projectred.network.CoreStrikePayload;
 import projectred.network.ShakePayload;
 import projectred.network.WeaponActionPayload;
 import projectred.util.ScreenShake;
@@ -50,10 +52,11 @@ public class ProjectRedClient implements ClientModInitializer {
 		ClientPlayNetworking.registerGlobalReceiver(
 			CoreStatePayload.TYPE, (payload, context) -> CoreFieldClient.onCoreState(payload, context.client())
 		);
-		ClientPlayNetworking.registerGlobalReceiver(DisruptionPayload.TYPE, (payload, context) -> CoreFieldClient.onDisruption(payload));
 		ClientPlayNetworking.registerGlobalReceiver(ShakePayload.TYPE, (payload, context) -> onShake(payload, context.client()));
-		ItemTooltipCallback.EVENT.register(CoreFieldClient::appendTooltip);
+		ClientPlayNetworking.registerGlobalReceiver(CoreStrikePayload.TYPE, (payload, context) -> CoreLightning.onStrike(payload, context.client()));
 		LevelRenderEvents.COLLECT_SUBMITS.register(FieldShellRenderer::render);
+		LevelRenderEvents.COLLECT_SUBMITS.register(CoreLightning::render);
+		HudElementRegistry.addFirst(ProjectRed.id("field_vignette"), CoreFieldClient::renderVignette);
 
 		ClientTickEvents.END_CLIENT_TICK.register(client -> {
 			if (client.level == null || client.isPaused()) return;
@@ -62,12 +65,14 @@ public class ProjectRedClient implements ClientModInitializer {
 			CarmineEffects.tick(client.level);
 			RedstoneEffects.tick(client.level);
 			CoreFieldClient.tick(client);
+			CoreLightning.tick(client.level);
 		});
 		ClientPlayConnectionEvents.DISCONNECT.register((handler, client) -> {
 			WeaponAnimations.clear();
 			CarmineEffects.clear();
 			RedstoneEffects.clear();
 			CoreFieldClient.clear();
+			CoreLightning.clear();
 		});
 	}
 
@@ -88,8 +93,17 @@ public class ProjectRedClient implements ClientModInitializer {
 				shakeNearby(client, entity, payload.pos(), 1.0F, 16.0, ClientShake.DETONATION_MILLIS);
 			}
 			case SMASH -> {
-				CarmineEffects.smash(level, payload.pos());
-				shakeNearby(client, entity, payload.pos(), 0.55F, 8.0, ClientShake.SMASH_MILLIS);
+				boolean whiplash = payload.charge() == 1;
+				CarmineEffects.smash(
+					level, payload.pos(),
+					whiplash ? CarmineBulkheadAxeItem.WHIPLASH_RADIUS : CarmineBulkheadAxeItem.SMASH_RADIUS,
+					whiplash ? CarmineBulkheadAxeItem.RETURN_DELAY : 0
+				);
+				shakeNearby(client, entity, payload.pos(), 0.55F, CarmineBulkheadAxeItem.SHAKE_RANGE, ClientShake.SMASH_MILLIS);
+			}
+			case WHIPLASH -> {
+				CarmineEffects.whiplash(level, payload.pos(), CarmineBulkheadAxeItem.PULL_RADIUS);
+				shakeNearby(client, entity, payload.pos(), 0.4F, CarmineBulkheadAxeItem.SHAKE_RANGE, ClientShake.SMASH_MILLIS);
 			}
 			case REAP -> CarmineEffects.reap(level, entity, payload.pos());
 			case PREY -> CarmineEffects.prey(level, entity, payload.pos());

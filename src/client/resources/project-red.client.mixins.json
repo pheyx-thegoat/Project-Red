@@ -5,6 +5,7 @@
 	"client": [
 		"AvatarRendererMixin",
 		"CameraShakeMixin",
+		"FogRendererMixin",
 		"ItemInHandRendererMixin",
 		"PlayerModelMixin"
 	],
